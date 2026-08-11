@@ -75,6 +75,8 @@
       font-weight: bold;
       font-size: 18px;
       margin: 6px;
+      border: none;
+      cursor: pointer;
     }
 
     section {
@@ -137,6 +139,42 @@
     .contact p {
       font-size: 20px;
       margin-bottom: 12px;
+    }
+
+    .estimate-form {
+      max-width: 650px;
+      margin: 35px auto 0;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: left;
+    }
+
+    .estimate-form label {
+      display: block;
+      color: #222;
+      font-weight: bold;
+      margin: 12px 0 6px;
+    }
+
+    .estimate-form input,
+    .estimate-form textarea,
+    .estimate-form select {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 16px;
+    }
+
+    .estimate-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .estimate-form .button {
+      width: 100%;
+      margin: 20px 0 0;
     }
 
     footer {
@@ -235,11 +273,61 @@
 
   <a class="button" href="tel:9199025973">Call Now</a>
   <a class="button" href="mailto:a1preferred@yahoo.com">Email Us</a>
+
+  <form class="estimate-form" onsubmit="sendEstimate(event)">
+
+    <label for="name">Name</label>
+    <input id="name" type="text" required>
+
+    <label for="phone">Phone Number</label>
+    <input id="phone" type="tel" required>
+
+    <label for="email">Email</label>
+    <input id="email" type="email">
+
+    <label for="service">Service Needed</label>
+    <select id="service">
+      <option>Roof Replacement</option>
+      <option>Roof Repair</option>
+      <option>Storm Damage</option>
+      <option>Gutters</option>
+      <option>Other</option>
+    </select>
+
+    <label for="message">Tell Us About Your Roofing Project</label>
+    <textarea id="message" required></textarea>
+
+    <button class="button" type="submit">Request Free Estimate</button>
+  </form>
 </section>
 
 <footer>
   © 2026 A1 Choice Roofing NC. All Rights Reserved.
 </footer>
+
+<script>
+function sendEstimate(event) {
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const phone = document.getElementById("phone").value;
+  const email = document.getElementById("email").value;
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value;
+
+  const subject = encodeURIComponent("Free Roofing Estimate Request");
+  const body = encodeURIComponent(
+    "Name: " + name +
+    "\nPhone: " + phone +
+    "\nEmail: " + email +
+    "\nService Needed: " + service +
+    "\n\nProject Details:\n" + message
+  );
+
+  window.location.href =
+    "mailto:a1preferred@yahoo.com?subject=" + subject + "&body=" + body;
+}
+</script>
 
 </body>
 </html>
